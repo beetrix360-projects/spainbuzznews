@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth/options";
+import { MANAGER_ROLES, requireRole } from "@/lib/auth/rbac";
 import { connectDB } from "@/lib/db";
 import { CategoryModel } from "@/lib/models/Category";
 
@@ -9,10 +8,8 @@ export async function DELETE(
   _req: Request,
   { params }: { params: Promise<{ slug: string }> },
 ) {
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const auth = await requireRole(MANAGER_ROLES);
+  if (!auth.ok) return auth.error;
 
   const { slug } = await params;
   try {

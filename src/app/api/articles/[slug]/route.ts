@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth/options";
+import { EDITORIAL_ROLES, requireRole } from "@/lib/auth/rbac";
 import { connectDB } from "@/lib/db";
 import { ArticleModel } from "@/lib/models/Article";
+import { ArticleUpdateSchema } from "@/lib/validations/article";
 import { getArticle } from "@/data/articles";
 
 export async function GET(
@@ -32,14 +32,19 @@ export async function PATCH(
   req: Request,
   { params }: { params: Promise<{ slug: string }> },
 ) {
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const auth = await requireRole(EDITORIAL_ROLES);
+  if (!auth.ok) return auth.error;
 
   const { slug } = await params;
   try {
-    const updates = await req.json();
+    const parsed = ArticleUpdateSchema.safeParse(await req.json());
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message ?? "Invalid article update payload" },
+        { status: 400 },
+      );
+    }
+    const updates = parsed.data;
     const conn = await connectDB();
     if (!conn) {
       return NextResponse.json({ article: { slug, ...updates }, mode: "local" });
@@ -72,10 +77,8 @@ export async function DELETE(
   _req: Request,
   { params }: { params: Promise<{ slug: string }> },
 ) {
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const auth = await requireRole(EDITORIAL_ROLES);
+  if (!auth.ok) return auth.error;
 
   const { slug } = await params;
   try {

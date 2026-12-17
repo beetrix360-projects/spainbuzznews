@@ -28,6 +28,13 @@ export async function proxy(req: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  const role = typeof token.role === "string" ? token.role : "";
+  if (!["admin", "editor", "author"].includes(role)) {
+    const url = new URL("/auth/signin", req.url);
+    url.searchParams.set("error", "AccessDenied");
+    return NextResponse.redirect(url);
+  }
+
   return NextResponse.next();
 }
 

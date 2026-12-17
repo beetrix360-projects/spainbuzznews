@@ -45,6 +45,15 @@ function SignupForm() {
         return;
       }
 
+      const payload = await response.json().catch(() => null);
+      if (payload?.pendingApproval) {
+        setError(
+          "Account created. An administrator must approve and activate your account before you can sign in.",
+        );
+        setLoading(false);
+        return;
+      }
+
       const result = await signIn("credentials", {
         email: email.trim(),
         password,

@@ -1,8 +1,18 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth/options";
+import { z } from "zod";
+import { ADMIN_ONLY_ROLES, requireRole } from "@/lib/auth/rbac";
 import { connectDB } from "@/lib/db";
 import { SettingModel } from "@/lib/models/Setting";
+
+const SettingsPatchSchema = z
+  .object({
+    siteTitle: z.string().trim().min(1).max(160).optional(),
+    siteDescription: z.string().trim().max(500).optional(),
+    breakingTickerEnabled: z.boolean().optional(),
+    commentsEnabled: z.boolean().optional(),
+    articlesPerPage: z.number().int().min(1).max(100).optional(),
+  })
+  .strict();
 
 const defaultSettings = {
   siteTitle: "Darpan | Noticias y actualidad en español",
@@ -29,13 +39,18 @@ export async function GET() {
 }
 
 export async function PATCH(req: Request) {
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const auth = await requireRole(ADMIN_ONLY_ROLES);
+  if (!auth.ok) return auth.error;
 
   try {
-    const updates = await req.json();
+    const parsed = SettingsPatchSchema.safeParse(await req.json());
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message ?? "Invalid settings payload" },
+        { status: 400 },
+      );
+    }
+    const updates = parsed.data;
     const conn = await connectDB();
     if (!conn) {
       return NextResponse.json({ settings: { ...defaultSettings, ...updates }, mode: "local" });

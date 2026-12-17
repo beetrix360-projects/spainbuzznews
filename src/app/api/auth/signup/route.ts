@@ -41,11 +41,18 @@ export async function POST(request: Request) {
       name,
       email,
       passwordHash,
-      role: "author",
-      active: true,
+      role: "viewer",
+      active: false,
     });
 
-    return NextResponse.json({ success: true }, { status: 201 });
+    return NextResponse.json(
+      {
+        success: true,
+        pendingApproval: true,
+        message: "Cuenta creada. Un administrador debe activarla antes de iniciar sesión.",
+      },
+      { status: 201 },
+    );
   } catch {
     return NextResponse.json(
       { error: "No se pudo conectar con la base de datos." },

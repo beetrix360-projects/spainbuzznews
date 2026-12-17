@@ -7,8 +7,8 @@ const UserSchema = new Schema(
     passwordHash: { type: String, required: true },
     role: {
       type: String,
-      enum: ["admin", "editor", "author"],
-      default: "editor",
+      enum: ["admin", "editor", "author", "viewer"],
+      default: "viewer",
     },
     avatar: { type: String },
     bio: { type: String },

@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth/options";
+import { EDITORIAL_ROLES, requireRole } from "@/lib/auth/rbac";
 import { connectDB } from "@/lib/db";
 import { ArticleModel } from "@/lib/models/Article";
+import { ArticleCreateSchema } from "@/lib/validations/article";
 import { articles as seedArticles, searchArticles } from "@/data/articles";
 
 export async function GET(req: Request) {
@@ -36,13 +36,18 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const auth = await requireRole(EDITORIAL_ROLES);
+  if (!auth.ok) return auth.error;
 
   try {
-    const body = await req.json();
+    const parsed = ArticleCreateSchema.safeParse(await req.json());
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message ?? "Invalid article payload" },
+        { status: 400 },
+      );
+    }
+    const body = parsed.data;
     const conn = await connectDB();
     if (!conn) {
       return NextResponse.json(

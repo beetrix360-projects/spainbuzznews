@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth/options";
+import { ADMIN_ONLY_ROLES, requireRole } from "@/lib/auth/rbac";
 import { connectDB } from "@/lib/db";
 import { AdSnippet } from "@/lib/models/AdSnippet";
 import { AdSnippetCreateSchema } from "@/lib/validations/ad";
@@ -36,10 +35,8 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const auth = await requireRole(ADMIN_ONLY_ROLES);
+  if (!auth.ok) return auth.error;
 
   try {
     const conn = await connectDB();

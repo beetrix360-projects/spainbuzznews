@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth/options";
+import { EDITORIAL_ROLES, requireRole } from "@/lib/auth/rbac";
 import { connectDB } from "@/lib/db";
 import { MediaModel } from "@/lib/models/Media";
 
@@ -20,10 +19,8 @@ const ALLOWED_TYPES = new Set([
 ]);
 
 export async function GET() {
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const auth = await requireRole(EDITORIAL_ROLES);
+  if (!auth.ok) return auth.error;
 
   try {
     const conn = await connectDB();
@@ -51,10 +48,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const auth = await requireRole(EDITORIAL_ROLES);
+  if (!auth.ok) return auth.error;
+  const { session } = auth;
 
   try {
     const formData = await request.formData();

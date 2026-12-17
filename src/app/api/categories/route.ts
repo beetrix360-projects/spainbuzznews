@@ -1,10 +1,17 @@
 import { NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth/options";
+import { z } from "zod";
+import { MANAGER_ROLES, requireRole } from "@/lib/auth/rbac";
 import { connectDB } from "@/lib/db";
 import { CategoryModel } from "@/lib/models/Category";
 import { categories as seedCategories } from "@/data/categories";
+
+const CategoryCreateSchema = z.object({
+  slug: z.string().trim().min(1).max(80).regex(/^[a-z0-9-]+$/),
+  name: z.string().trim().min(1).max(80),
+  description: z.string().trim().max(300).optional().default(""),
+  color: z.string().trim().regex(/^#[0-9a-fA-F]{3,8}$/).optional().default("#009eed"),
+});
 
 export async function GET() {
   try {
@@ -21,13 +28,18 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const auth = await requireRole(MANAGER_ROLES);
+  if (!auth.ok) return auth.error;
 
   try {
-    const body = await req.json();
+    const parsed = CategoryCreateSchema.safeParse(await req.json());
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message ?? "Invalid category payload" },
+        { status: 400 },
+      );
+    }
+    const body = parsed.data;
     const conn = await connectDB();
     if (!conn) {
       return NextResponse.json(
