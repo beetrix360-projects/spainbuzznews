@@ -7,13 +7,13 @@ import { ScrollTop } from "@/components/shared/ScrollTop";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 
 export const metadata: Metadata = {
-  title: "Darpan | Noticias y actualidad en español",
+  title: "SpainBuzzToday | Noticias y actualidad en español",
   description:
     "Portal de noticias de actualidad: mundo, política, negocios, deportes, salud, espectáculos, ciencia y estilo de vida.",
-  metadataBase: new URL("https://darpan.local"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL || "https://spainbuzztoday.com"),
   openGraph: {
     locale: "es_ES",
-    title: "Darpan | Noticias y actualidad en español",
+    title: "SpainBuzzToday | Noticias y actualidad en español",
     description: "Las noticias más relevantes, con contexto y rigor periodístico.",
     type: "website",
   },

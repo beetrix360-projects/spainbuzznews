@@ -18,7 +18,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  return { title: `${tagLabels[slug] ?? "Etiqueta"} | Darpan` };
+  return { title: `${tagLabels[slug] ?? "Etiqueta"} | SpainBuzzToday` };
 }
 
 export default async function TagPage({ params }: { params: Promise<{ slug: string }> }) {

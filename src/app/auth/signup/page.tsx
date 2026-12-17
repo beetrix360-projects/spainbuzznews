@@ -78,7 +78,7 @@ function SignupForm() {
     <div className="w-full max-w-md">
       <div className="mb-8">
         <h1 className="!m-0 !text-4xl !font-black !tracking-tight !text-white">Create your account</h1>
-        <p className="mt-3 text-sm text-zinc-400">Join Darpan and start managing your articles.</p>
+        <p className="mt-3 text-sm text-zinc-400">Join SpainBuzzToday and start managing your articles.</p>
       </div>
 
       {error ? (
@@ -97,7 +97,7 @@ function SignupForm() {
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="name@darpan.com"
+            placeholder="name@spainbuzztoday.com"
             required
             autoComplete="email"
             className="h-12 w-full rounded-lg border border-[#24272b] bg-[#111214] px-4 text-sm text-white outline-none placeholder:text-zinc-600 transition focus:border-[#009eed] focus:ring-2 focus:ring-[#009eed]/20"
@@ -174,7 +174,7 @@ export default function SignupPage() {
         <Link href="/" className="absolute left-16 top-10 flex items-center xl:left-24">
           <img
             src="/images/uploads/2019/09/logo-light-1.png"
-            alt="Darpan"
+            alt="SpainBuzzToday"
             className="h-9 w-auto"
           />
         </Link>
@@ -188,7 +188,7 @@ export default function SignupPage() {
             <span className="text-[#009eed]">from your newsroom.</span>
           </h2>
           <p className="mt-6 max-w-lg text-base leading-7 text-zinc-400">
-            Join Darpan to create, review, and publish the stories that matter to our community.
+            Join SpainBuzzToday to create, review, and publish the stories that matter to our community.
           </p>
         </div>
       </section>
@@ -198,7 +198,7 @@ export default function SignupPage() {
           <Link href="/" className="mb-10 flex justify-center lg:hidden">
             <img
               src="/images/uploads/2019/09/logo-light-1.png"
-              alt="Darpan"
+              alt="SpainBuzzToday"
               className="h-8 w-auto"
             />
           </Link>

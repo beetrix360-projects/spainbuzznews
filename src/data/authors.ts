@@ -10,7 +10,7 @@ export type Author = {
 export const authors: Author[] = [
   {
     slug: "admin",
-    name: "Redacción Darpan",
+    name: "Redacción SpainBuzzToday",
     role: "Editor general",
     bio: "Equipo de redacción que cubre la actualidad nacional e internacional con rigor, contexto y mirada periodística.",
     avatar: "/assets/avatar/06e347a47cd99734df8d8014ecec8091dc5ddcebadfbe512629c20415af4a30a-1.png",

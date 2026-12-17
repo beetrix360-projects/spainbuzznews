@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ContactForm } from "@/components/shared/ContactForm";
 
-export const metadata = { title: "Contacto | Darpan", description: "Escribe a la redacción de Darpan." };
+export const metadata = { title: "Contacto | SpainBuzzToday", description: "Escribe a la redacción de SpainBuzzToday." };
 
 export default function ContactPage() {
   return (

@@ -7,7 +7,7 @@ type Comment = { name: string; text: string; date: string };
 export function CommentsSection({ title, initialCount }: { title: string; initialCount: number }) {
   const [comments, setComments] = useState<Comment[]>([
     {
-      name: "Redacción Darpan",
+      name: "Redacción SpainBuzzToday",
       text: "Gracias por leer esta información. Seguiremos actualizando la noticia con nuevos datos verificados.",
       date: "30 de noviembre de 2026",
     },

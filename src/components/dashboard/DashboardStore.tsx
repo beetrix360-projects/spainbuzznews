@@ -30,7 +30,7 @@ type DashboardContextValue = {
 const DashboardContext = createContext<DashboardContextValue | null>(null);
 
 const initialSettings: DashboardSettings = {
-  siteTitle: "Darpan | Noticias y actualidad en español",
+  siteTitle: "SpainBuzzToday | Noticias y actualidad en español",
   siteDescription:
     "Portal de noticias de actualidad: mundo, política, negocios, deportes, salud, espectáculos, ciencia y estilo de vida.",
   breakingTickerEnabled: true,

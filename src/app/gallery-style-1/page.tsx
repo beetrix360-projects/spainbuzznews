@@ -1,6 +1,6 @@
 import { GalleryView } from "@/components/shared/GalleryView";
 
-export const metadata = { title: "Galería uno | Darpan" };
+export const metadata = { title: "Galería uno | SpainBuzzToday" };
 
 export default function Page() {
   return <GalleryView variant={1} />;

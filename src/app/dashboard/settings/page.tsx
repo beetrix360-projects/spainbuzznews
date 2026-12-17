@@ -101,7 +101,7 @@ export default function DashboardSettingsPage() {
           <h2 className="!m-0 !text-base !font-semibold !text-white">Database Connected</h2>
         </div>
         <p className="text-xs leading-relaxed text-zinc-400">
-          The dashboard is connected to <strong className="text-zinc-200">MongoDB Atlas</strong> (<code className="text-zinc-200">darpan_news_dev</code>).
+          The dashboard is connected to <strong className="text-zinc-200">MongoDB Atlas</strong>.
         </p>
         <p className="text-xs leading-relaxed text-zinc-400">
           All posts, categories, and settings changes are persisted via authenticated API routes (<code className="text-zinc-200">/api/*</code>).

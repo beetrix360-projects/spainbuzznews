@@ -47,7 +47,7 @@ function SignInForm() {
             <Lock className="h-5 w-5" />
           </span>
           <div>
-            <h1 className="!m-0 !text-xl !font-bold !text-white">Darpan CMS</h1>
+            <h1 className="!m-0 !text-xl !font-bold !text-white">SpainBuzzToday CMS</h1>
             <p className="text-xs text-zinc-400 mt-0.5">Sign in to access the editorial dashboard</p>
           </div>
         </div>
@@ -65,7 +65,7 @@ function SignInForm() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@darpan.local"
+              placeholder="admin@spainbuzztoday.com"
               required
               autoComplete="email"
               className="w-full rounded-lg border border-[#1f2024] bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#009eed] focus:outline-none"

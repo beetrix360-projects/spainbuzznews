@@ -2,7 +2,7 @@ import Link from "next/link";
 import { authors } from "@/data/authors";
 import { getArticlesByAuthor } from "@/data/articles";
 
-export const metadata = { title: "Autores | Darpan", description: "Conoce a las personas que escriben en Darpan." };
+export const metadata = { title: "Autores | SpainBuzzToday", description: "Conoce a las personas que escriben en SpainBuzzToday." };
 
 export default function AuthorsPage() {
   return (

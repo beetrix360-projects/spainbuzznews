@@ -18,7 +18,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const category = await getCategoryBySlug(slug);
   return {
-    title: category ? `${category.name} | Darpan` : "Categoría | Darpan",
+    title: category ? `${category.name} | SpainBuzzToday` : "Categoría | SpainBuzzToday",
     description: category?.description,
   };
 }

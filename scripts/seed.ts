@@ -42,7 +42,7 @@ async function main() {
     {
       $setOnInsert: {
         key: "portal",
-        siteTitle: "Darpan | Noticias y actualidad en español",
+        siteTitle: "SpainBuzzToday | Noticias y actualidad en español",
         siteDescription:
           "Portal de noticias de actualidad: mundo, política, negocios, deportes, salud, espectáculos, ciencia y estilo de vida.",
         breakingTickerEnabled: true,
@@ -62,7 +62,7 @@ async function main() {
     { email: adminEmail },
     {
       $setOnInsert: {
-        name: "Redacción Darpan",
+        name: "Redacción SpainBuzzToday",
         email: adminEmail,
         passwordHash,
         role: "admin",

@@ -1,5 +1,21 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+const FALLBACK_SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://spainbuzztoday.com"
+).replace(/\/+$/, "");
+
 export function ShareBar({ title, slug }: { title: string; slug: string }) {
-  const url = encodeURIComponent(`https://darpan.local/${slug}`);
+  const [origin, setOrigin] = useState(FALLBACK_SITE_URL);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.origin) {
+      setOrigin(window.location.origin);
+    }
+  }, []);
+
+  const url = encodeURIComponent(`${origin}/${slug}`);
   const text = encodeURIComponent(title);
   return (
     <div className="social-row" aria-label="Compartir noticia" style={{ margin: "16px 0" }}>

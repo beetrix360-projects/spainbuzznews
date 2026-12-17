@@ -22,7 +22,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
   return {
-    title: article ? `${article.title} | Darpan` : "Noticia no encontrada | Darpan",
+    title: article ? `${article.title} | SpainBuzzToday` : "Noticia no encontrada | SpainBuzzToday",
     description: article?.excerpt,
   };
 }

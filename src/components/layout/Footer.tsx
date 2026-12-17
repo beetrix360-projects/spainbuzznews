@@ -171,7 +171,7 @@ export function Footer() {
               style={{ fontFamily: 'Roboto, "Roboto Local", Arial, sans-serif' }}
               className="!not-italic my-10 !font-normal !text-[14px] !leading-[22px] !text-[#d1d5db] "
             >
-              Darpan ofrece información actualizada sobre política, negocios, moda,
+              SpainBuzzToday ofrece información actualizada sobre política, negocios, moda,
               salud, espectáculos, ciencia y deportes con rigor periodístico.
             </p>
 
@@ -260,7 +260,7 @@ export function Footer() {
           <Link href="/" className="inline-flex items-center shrink-0">
             <img
               src="/assets/uploads/2019/09/logo-light.png"
-              alt="Darpan"
+              alt="SpainBuzzToday"
               className="h-7 w-auto block object-contain"
             />
           </Link>
@@ -269,7 +269,7 @@ export function Footer() {
             style={{ fontFamily: 'Roboto, "Roboto Local", Arial, sans-serif' }}
             className="!not-italic !font-normal !text-[12.5px] !text-[#d1d5db] !m-0 text-center sm:text-right"
           >
-            &copy; 2019 Darpan. Todos los derechos reservados. Desarrollado y diseñado por{" "}
+            &copy; 2026 SpainBuzzToday. Todos los derechos reservados. Desarrollado y diseñado por{" "}
             <a
               href="https://rstheme.com"
               target="_blank"

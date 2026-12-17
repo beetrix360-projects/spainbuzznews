@@ -50,7 +50,7 @@ export function DashboardSidebar({
             D
           </span>
           <div className="leading-tight">
-            <span className="block text-sm font-bold tracking-wide text-white">Darpan CMS</span>
+            <span className="block text-sm font-bold tracking-wide text-white">SpainBuzzToday CMS</span>
             <span className="block text-[11px] text-zinc-400">Editorial Panel</span>
           </div>
         </Link>
@@ -93,7 +93,7 @@ export function DashboardSidebar({
             <span>MongoDB Connected</span>
           </div>
           <p className="mt-1 text-[11px] leading-relaxed text-zinc-400 truncate">
-            {session?.user?.email ? `Signed in as ${session.user.email}` : "Database active (darpan_news_dev)"}
+            {session?.user?.email ? `Signed in as ${session.user.email}` : "Database active"}
           </p>
         </div>
 

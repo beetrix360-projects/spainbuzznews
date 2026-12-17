@@ -134,12 +134,12 @@ export function Header() {
                   <div className="col-cell">
                     <div className="logo-area">
                       <Link href="/" rel="home">
-                        <img style={{ maxHeight: 32 }} src="/images/uploads/2019/09/logo-light-1.png" alt="Darpan" />
+                        <img style={{ maxHeight: 32 }} src="/images/uploads/2019/09/logo-light-1.png" alt="SpainBuzzToday" />
                       </Link>
                     </div>
                     <div className="logo-area sticky-logo">
                       <Link href="/" rel="home">
-                        <img src="/images/uploads/2019/09/logo.png" alt="Darpan" />
+                        <img src="/images/uploads/2019/09/logo.png" alt="SpainBuzzToday" />
                       </Link>
                     </div>
                   </div>

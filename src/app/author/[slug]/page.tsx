@@ -14,7 +14,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  return { title: `${getAuthor(slug).name} | Darpan`, description: getAuthor(slug).bio };
+  return { title: `${getAuthor(slug).name} | SpainBuzzToday`, description: getAuthor(slug).bio };
 }
 
 export default async function AuthorPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export const metadata = { title: "Sobre nosotros | Darpan", description: "Conoce el proyecto editorial de Darpan." };
+export const metadata = { title: "Sobre nosotros | SpainBuzzToday", description: "Conoce el proyecto editorial de SpainBuzzToday." };
 
 export default function AboutPage() {
   return (
@@ -13,7 +13,7 @@ export default function AboutPage() {
       <section className="static-page">
         <h1>Sobre nosotros</h1>
         <p>
-          Darpan nace con una idea sencilla: contar la actualidad con claridad, contexto y una mirada humana. Nuestro
+          SpainBuzzToday nace con una idea sencilla: contar la actualidad con claridad, contexto y una mirada humana. Nuestro
           equipo sigue de cerca la política, la economía, la ciencia, la cultura y el deporte para ofrecer una lectura
           completa de lo que ocurre cada día.
         </p>

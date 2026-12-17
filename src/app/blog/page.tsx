@@ -7,8 +7,8 @@ import { Pagination } from "@/components/shared/Pagination";
 export const instant = false;
 
 export const metadata = {
-  title: "Blog | Darpan",
-  description: "Todas las noticias y reportajes publicados en Darpan.",
+  title: "Blog | SpainBuzzToday",
+  description: "Todas las noticias y reportajes publicados en SpainBuzzToday.",
 };
 
 export default async function BlogPage() {
